@@ -19,7 +19,7 @@ Your Datapack structure should look like this:
 │       └── tags
 │           └── worldgen
 │               └── world_preset
-│                   └── normal.json
+│                   └── normal.json             -- this world preset should configure the CTGen chunk generator
 ├── pack.mcmeta
 └── pack.png
 ~~~
