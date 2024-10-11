@@ -53,6 +53,7 @@ Here's the general file structure for a Zone:
 ## Generator
 
 The settings define the most important things for the chunk generator and values that are persistent throughout the zones.
+Since many parameters might be complicated at first, it's recommended to start using the ones below.
 Here's an example implementation in a world preset:
 ```json5
 {
@@ -80,7 +81,18 @@ Here's an example implementation in a world preset:
           "noise_stretch": 250,                       // stretch the SimplexNose- high value results in large mountains and so on, but doesn't affect their height!
           "noise_detail": 3,                          // how many octaves of SimplexNoise should be executed- the higher the value, the more crumbled the world will look like
           "spawn_pixel_x": 0,                         // pixel on the map image that should be parsed as 0 | 0 in game. note that this is the pixel position on the upscaled image, if "pixels_are_chunks" == true
-          "spawn_pixel_y": 0                          // see above
+          "spawn_pixel_y": 0,                         // see above
+          "cave_carver": [                            // each cave carver will be applied - in most cases, you only need one.
+            {
+              "octaves": [                            // the octaves for the SimplexNoise to apply
+                1.0,
+                0.5
+              ],
+              "cave_stretch_xz": 63,                  // stretches the SimplexNoise in X-Z-Direction
+              "cave_stretch_y": 47,                   // stretches the SimplexNoise in Y-Direction
+              "threshold": 0.55                       // value between -1 and 1. 1 = everything is a cave, -1 = nothing is a cave
+            }
+          ]
         }
       }
     }
