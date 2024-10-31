@@ -1,5 +1,3 @@
-# CraftedTerrainGeneration
-
 ![Banner](assets/branding/PNG/Banners/CTGen_Header_BG_Wordmark.png)
 
 First of all, this mod allows datapack or mod creators to create a custom world, entirely based on a image map!

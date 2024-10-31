@@ -46,7 +46,7 @@ Here's the general file structure for a Zone:
     "stone": "minecraft:stone",
     "dirt": "minecraft:dirt",
     "surface": {
-      type: "ctgen:basic",                    // some block placer you want to use
+      type: "ctgen:basic_placer",             // some block placer you want to use
       value: "minecraft:grass_block"          // block player specific args
     },
   },
@@ -120,15 +120,15 @@ Here's every possible setting mapped to its default value explained, used in a w
           "default_map_biome": "<namespace>:zone_a",  // a default biome. Will be used for chunks outside the map image
           "layers": [                                 // define the block layers. The order is important- if a block can be part of multiple layers, the first layer is used!
             {
-              "type": "ctgen:surface",                // a block layer that only applies on the surface block
+              "type": "ctgen:surface_layer",          // a block layer that only applies on the surface block
               "name": "surface",                      // the name of the layer so Zones can modify it
               "fallback": {                           // a fallback block player in case the current zone doesn't have a custom one
-                "type": "ctgen:basic",
+                "type": "ctgen:basic_placer",
                 "value": "minecraft:grass_block"
               }
             },
             {
-              "type": "ctgen:height",                 // a block layer that depends on the absolute y
+              "type": "ctgen:height_layer",           // a block layer that depends on the absolute y
               "min": -65,                             // min y where the layer is applied
               "max": 0,                               // max y where the layer is applied
               "limit_to_surface": true,               // whether the layer should stop on the surface level, if the surface is below "max"
@@ -138,12 +138,12 @@ Here's every possible setting mapped to its default value explained, used in a w
               "fallback": "minecraft:deepslate"
             },
             {
-              "type": "ctgen:sea",                    // fills every block between the surface and the sea level, if the surface is below the sea level
+              "type": "ctgen:sea_layer",              // fills every block between the surface and the sea level, if the surface is below the sea level
               "name": "sea",
               "fallback": "minecraft:water"
             },
             {
-              "type": "ctgen:weight",                 // a block layer that depends on the relative y - y in percent between minY and surface height
+              "type": "ctgen:weight_layer",           // a block layer that depends on the relative y - y in percent between minY and surface height
               "min_percentage": 0,                    // value between 0 and 1
               "max_percentage": 0.96,                 // value between 0 and 1
               "shift": true,
@@ -152,7 +152,7 @@ Here's every possible setting mapped to its default value explained, used in a w
               "fallback": "minecraft:stone"
             },
             {
-              "type": "ctgen:weight",
+              "type": "ctgen:weight_layer",
               "min_percentage": 0.96,
               "max_percentage": 2,                    // very high value since the surface will be applied first and the weight layer only runs up to the surface. By using 2, there won't be a gap between dirt and surface, not even with "shift" enabled
               "shift": true,
@@ -166,7 +166,7 @@ Here's every possible setting mapped to its default value explained, used in a w
           "gen_height": 256,                          // highest y value to where the ChunkGenerator should place blocks
           "sea_level": 64,                            // the sea level- if the surface is below this point, it'll be filled with water
           "terrain": {                                // set a logic to get the surface height
-            "type": "ctgen:basic",                    // the default surface height supplier
+            "type": "ctgen:basic_surface",            // the default surface height supplier
             "noise": {                                // optional. the noise codec
               "octaves": [                            // octaves that should be applied in the correct order
                 1, 2, 4

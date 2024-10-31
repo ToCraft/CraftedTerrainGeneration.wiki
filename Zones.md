@@ -21,7 +21,7 @@ public final class Zones {
     }
 
     private static @NotNull ResourceKey<Zone> getKey(String name) {
-        return ResourceKey.create(CTRegistries.ZONES_KEY, CTerrainGeneration.id(name));
+        return ResourceKey.create(CTRegistries.ZONES_KEY, new ResourceLocation(YourMod.MODID, name));
     }
 }
 ```
@@ -94,7 +94,7 @@ These Zones are also used by Elarth.
 
 If you want to use any of these Zones in java, use the `Zones` class:
 ```java
-public class Zones {
+public final class Zones {
     // Northern Continent
     public static final ResourceKey<Zone> STONY_FLATS = getKey("stony_flats");
     public static final ResourceKey<Zone> SNOWY_FLATS = getKey("snowy_flats");

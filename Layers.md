@@ -9,7 +9,7 @@ This layer type depends on the absolute y value of the block, e.g. -64 to 256.
 
 ```json
 {
-  "type": "ctgen:height",
+  "type": "ctgen:height_layer",
   "min": -65,
   "max": 0,
   "limit_to_surface": true,
@@ -41,7 +41,7 @@ If the minimum y is -64 and the surface is at 70, then y = -64 will be 0, y = 70
 
 ```json
 {
-  "type": "ctgen:weight",
+  "type": "ctgen:weight_layer",
   "min_percentage": 0,
   "max_percentage": 0.96,
   "shift": true,
@@ -70,7 +70,7 @@ This layer type fills every block between the surface and the sea level, if the 
 
 ```json
 {
-  "type": "ctgen:sea",
+  "type": "ctgen:sea_layer",
   "name": "sea",
   "fallback": "minecraft:water"
 }
@@ -91,7 +91,7 @@ This layer type only applies on the surface block.
 
 ```json
 {
-  "type": "ctgen:surface",
+  "type": "ctgen:surface_layer",
   "name": "surface",
   "fallback": "minecraft:grass_block"
 }
@@ -110,19 +110,9 @@ BlockLayer layer = new SurfaceLayer("surface", new BasicPlacer(Blocks.GRASS_BLOC
 
 ## Registering Block Layer Types
 
-You can also register a custom block layer, using code similar to this one:
+You can also register a custom block layer using code similar to this one:
 
 ```java
-package dev.tocraft.ctgen.xtend.layer;
-
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.tocraft.ctgen.CTerrainGeneration;
-import dev.tocraft.ctgen.xtend.placer.BlockPlacer;
-import dev.tocraft.ctgen.zone.Zone;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.levelgen.synth.SimplexNoise;
-
 public class HeightLayer extends BlockLayer {
     private final int min;
     private final int max;
@@ -153,7 +143,7 @@ public class HeightLayer extends BlockLayer {
             BlockPlacer.CODEC.fieldOf("fallback").forGetter(BlockLayer::getFallback)
     ).apply(instance, instance.stable(HeightLayer::new)));
 
-    public static final ResourceLocation ID = CTerrainGeneration.id("height");
+    public static final ResourceLocation ID = new ResourceLocation(YourMod.MODID, "height_layer");
 
     @Override
     protected Codec<HeightLayer> codec() {
