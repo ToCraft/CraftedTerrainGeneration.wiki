@@ -132,7 +132,7 @@ Here's every possible setting mapped to its default value explained, used in a w
               "min": -65,                             // min y where the layer is applied
               "max": 0,                               // max y where the layer is applied
               "limit_to_surface": true,               // whether the layer should stop on the surface level, if the surface is below "max"
-              "shift": true,                          // whether the layer transition should be "shifted" for each blocks. adds a bit more beautiful noise to it
+              "shift": true,                          // whether the layer transition should be "shifted" for each block. adds a bit more beautiful noise to it
               "name": "deepslate",
               "has_caves": true,                      // whether carvers should be applied within this layer
               "fallback": "minecraft:deepslate"
