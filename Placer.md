@@ -48,7 +48,7 @@ A block will be placed if the calculated noise value is higher than the threshol
   - `stretch` - stretch the noise in x and z direction
   - `stretch_y` - stretch the noise in y direction
 - `default` - block that will be placed if the noise value is not inbound of any threshold
-- `values` - map where thresholds are mapped to blocks. Each threshol
+- `values` - map where thresholds are mapped to blocks. Each threshold
 
 Or in Java:
 

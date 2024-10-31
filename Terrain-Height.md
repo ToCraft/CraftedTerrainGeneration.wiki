@@ -46,46 +46,29 @@ TerrainHeight terrain = new NoiseHeight(new Noise(List.of(1f), 1D, 1, 1));
 
 ---
 
-## Registering Block Placer Types
+## Registering Terrain Height Types
 
-You can also register a custom block placer using code similar to this one:
+You can also register a custom terrain height algorithm using code similar to this one:
 
 ```java
-public class BasicPlacer extends BlockPlacer {
-  @NotNull
-  private final Block value;
+public class BasicHeight extends TerrainHeight {
+  public static final Codec<BasicHeight> CODEC = RecordCodecBuilder.create(instance -> instance.stable(new BasicHeight()));
+  public static final ResourceLocation ID = new ResourceLocation(YourMod.MODID, "basic_height");
 
-  public BasicPlacer(@NotNull Block value) {
-    this.value = value;
-  }
-
-  public @NotNull Block get(SimplexNoise noise, double x, double y, double z, String layer) {
-    return value;
+  @Override
+  public double getHeight(MapSettings settings, SimplexNoise noise, int x, int z, double terrainModifier) {
+    return 0;
   }
 
   @Override
-  public @NotNull Block get(SimplexNoise noise, double x, double z, String layer) {
-    return value;
-  }
-
-  public @NotNull Block getValue() {
-    return value;
-  }
-
-  public static final Codec<BasicPlacer> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-          Codecs.BLOCK.fieldOf("value").forGetter(o -> o.value)
-  ).apply(instance, instance.stable(BasicPlacer::new)));
-
-  public static final ResourceLocation ID = new ResourceLocation(YourMod.MODID, "basic_placer");
-
-  @Override
-  protected Codec<BasicPlacer> codec() {
+  protected Codec<BasicHeight> codec() {
     return CODEC;
   }
 }
+
 ```
 
-To register the layer, just use this snippet:
+To register the height algorithm, just use this snippet:
 ```java
-CTRegistries.BLOCK_PLACER.register(BasicPlacer.ID, BasicPlacer.CODEC);
+CTRegistries.TERRAIN.register(BasicHeight.ID, BasicHeight.CODEC);
 ```

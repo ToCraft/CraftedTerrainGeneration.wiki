@@ -1,4 +1,4 @@
-To register a custom zone, take a look at [Starting with Datapacks](Starting-with-Datapacks#Zones).
+To register a custom zone, take a look at [Starting with Data Packs](Starting-with-Datapacks#Zones).
 To create a custom zone in java, use code, similar to the following:
 ```java
 new ZoneBuilder().setBiome(getBiome(context, Biomes.STONY_SHORE)).setColor(new Color(130, 140, 130)).setDirtBlock(Blocks.STONE).setSurfaceBlock(Blocks.STONE).setHeight(12).build();
@@ -12,8 +12,8 @@ public final class Zones {
     public static final ResourceKey<Zone> DEEP_OCEAN = getKey("deep_ocean");
     
     public static void bootstrap(@NotNull BootstapContext<Zone> context) {
-        context.register(OCEAN, new ZoneBuilder().setBiome(getBiome(context, Biomes.OCEAN)).setColor(new Color(0, 42, 103)).setSurfaceBlock(Blocks.SAND).setHeight(-35).setTerrainModifier(16).setThresholdModifier(26).build());
-        context.register(DEEP_OCEAN, new ZoneBuilder().setBiome(getBiome(context, Biomes.DEEP_OCEAN)).setColor(new Color(0, 35, 85)).setHeight(-60).setTerrainModifier(33).setThresholdModifier(26).build());
+        context.register(OCEAN, new ZoneBuilder().setBiome(getBiome(context, Biomes.OCEAN)).setColor(new Color(0, 42, 103)).setSurfaceBlock(Blocks.SAND).setHeight(-35).setTerrainModifier(16).setCarverModifier(26).build());
+        context.register(DEEP_OCEAN, new ZoneBuilder().setBiome(getBiome(context, Biomes.DEEP_OCEAN)).setColor(new Color(0, 35, 85)).setHeight(-60).setTerrainModifier(33).setCarverModifier(26).build());
     }
 
     private static @NotNull Holder<Biome> getBiome(@NotNull BootstapContext<?> context, ResourceKey<Biome> biome) {

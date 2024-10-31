@@ -1,14 +1,14 @@
 ![Banner](assets/branding/PNG/Banners/CTGen_Header_BG_Wordmark.png)
 
-First of all, this mod allows datapack or mod creators to create a custom world, entirely based on a image map!
+First of all, this mod allows data pack or mod creators to create a custom world, entirely based on an image map!
 So, let's say for example, you have the following image:
 
 <img src="assets/elarth.png" height="250" alt="Elarth Map Image by Deathslayor" />
 
-## Example Datapack
+## Example Data Pack
 
-In Order to better understand what the mod does, I've written an [example datapack](assets/Elarth.zip). Huge thanks to [Deathslayor](https://github.com/Deathslayor) for creating the map.
-Now, here are some screenshots made with the example datapack:
+In Order to better understand what the mod does, I've written an [example data pack](assets/Elarth.zip). Huge thanks to [Deathslayor](https://github.com/Deathslayor) for creating the map.
+Now, here are some screenshots made with the example data pack:
 
 ### Plains with Riverside
 <p float="left">

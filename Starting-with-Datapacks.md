@@ -51,7 +51,7 @@ Here's the general file structure for a Zone:
     },
   },
   "pixel_weight": 1 ,                         // only used for upscaling. A higher weight causes the zone to more aggressively spread
-  "threshold_modifier": 6                     // zone specific value for the default threshold modifier. Will be modified by transition
+  "carver_modifier": 6                        // zone specific value for the default carver modifier. Will be modified by transition
 }
 ```
 
@@ -111,7 +111,6 @@ Here's every possible setting mapped to its default value explained, used in a w
         "settings": {                                 // this is where the actual ChunkGenerator settings start
           "biome_map": "<namespace>:<custom_map>",    // the id of your map image
           "pixels_are_chunks": false,                 // if true, the map image will be upscaled. Use with caution! you might rather upscale the image before putting it into the data pack! A pixel of a map that can be read by the ChunkGenerator must equal 4 blocks.
-          "default_threshold_modifier": 6,            // divide through 16 and add to the cave threshold, that's the threshold on the surface. Divide through 0.2 for the bedrock threshold
           "zones": [                                  // list all zones that should be used for generation. Don't add more than one zone with the same color!
             "<namespace>:zone_a",
             "<namespace>:zone_b",
@@ -178,17 +177,19 @@ Here's every possible setting mapped to its default value explained, used in a w
           "transition": 31,                           // how large the transition should be. Modify with caution! A high value might result that it seems like the ChunkGenerator skips thin zones as rivers!
           "spawn_pixel_x": 0,                         // pixel on the map image that should be parsed as 0 | 0 in game. note that this is the pixel position on the upscaled image, if "pixels_are_chunks" == true
           "spawn_pixel_y": 0,                         // see above
-          "cave_carver": [                            // each cave carver will be applied - in most cases, you only need one.
-            {
-              "octaves": [                            // the octaves for the SimplexNoise to apply
-                1.0,
-                0.5
+          "carver": {                                 // algorithm that 'carves' blocks out, resulting in caves
+            "type": "ctgen:noise_carver",
+            "noise": {                                // optional. the noise codec
+              "octaves": [                            // octaves that should be applied in the correct order
+                1, 0.5
               ],
-              "cave_stretch_xz": 63,                  // stretches the SimplexNoise in X-Z-Direction
-              "cave_stretch_y": 47,                   // stretches the SimplexNoise in Y-Direction
-              "threshold": 0.55                       // value between -1 and 1. 1 = everything is a cave, -1 = nothing is a cave
-            }
-          ]
+              "persistence": 2,                       // multiplies the amplitude for each octave
+              "stretch": 63,                          // stretch the noise
+              "stretch_y": 47                         // stretch the noise
+            },
+            "threshold": 0.55
+          },
+          "default_carver_modifier": 6                // divide through 16 and add to the cave threshold, that's the threshold on the surface
         }
       }
     }
