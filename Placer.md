@@ -26,6 +26,7 @@ A block will be placed if the calculated noise value is higher than the threshol
 ```json
 {
   "type": "ctgen:noise_placer",
+  "is_2d": false,
   "noise": {
     "octaves": [
       1.0
@@ -42,6 +43,7 @@ A block will be placed if the calculated noise value is higher than the threshol
 }
 ```
 
+- `is_2d` - whether a 2D or 3D version of SimplexNoise should be applied
 - `noise` - a noise codec
   - `octaves` - the octaves for the SimplexNoise. Will be applied in the specified order
   - `persistence` - multiplies the amplitude for each octave
@@ -53,7 +55,7 @@ A block will be placed if the calculated noise value is higher than the threshol
 Or in Java:
 
 ```java
-BlockPlacer concretePlacer = new NoisePlacer(new Noise(List.of(1f), 1D, 1, 1), Map.of(-0.5D, Blocks.ORANGE_CONCRETE, 0D, Blocks.RED_CONCRETE));
+BlockPlacer concretePlacer = new NoisePlacer(new Noise(List.of(1f), 1D, 1, 1), Map.of(-0.5D, Blocks.ORANGE_CONCRETE, 0D, Blocks.RED_CONCRETE), false);
 ```
 
 ---
@@ -71,12 +73,7 @@ public class BasicPlacer extends BlockPlacer {
     this.value = value;
   }
 
-  public @NotNull Block get(SimplexNoise noise, double x, double y, double z, String layer) {
-    return value;
-  }
-
-  @Override
-  public @NotNull Block get(SimplexNoise noise, double x, double z, String layer) {
+  public @NotNull Block get(SimplexNoise noise, double x, double y, double z, double surfaceHeight, String layer) {
     return value;
   }
 

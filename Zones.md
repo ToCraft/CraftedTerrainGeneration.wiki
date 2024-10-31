@@ -1,3 +1,5 @@
+You can view all Zones that are shipped with CTGen in the [source code](https://github.com/ToCraft/CraftedTerrainGeneration/tree/main/common/src/main/generated/data/ctgen/worldgen/map_based/zones).
+
 To register a custom zone, take a look at [Starting with Data Packs](Starting-with-Datapacks#Zones).
 To create a custom zone in java, use code, similar to the following:
 ```java
