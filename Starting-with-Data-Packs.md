@@ -34,11 +34,7 @@ Here's the general file structure for a Zone:
 ```json5
 {
   "biome": "minecraft:deep_ocean",
-  "color": {                                  // color on the map in RGB
-    "b": 85,
-    "g": 35,
-    "r": 0
-  },
+  "color": "#002355",                         // color in hex decimal/html layout
   "height": 10,                               // additional height, added to the surface level. Will be modified by transition
   "terrain_modifier": 6.0,                    // how strongly the noise can swing -> 6 means, hills are up to 6 blocks high, thales can be up to 6 blocks deep. Will be modified by transition
   "layers": {                                 // map a block layer to a block placer. See extra sites for more info
