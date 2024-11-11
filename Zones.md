@@ -74,23 +74,23 @@ public class MyRegistryDataProvider extends DatapackBuiltinEntriesProvider {
 Here's a list of all Zones that are implemented by CTGen, mapped to its id, color on a map and a small description.
 These Zones are also used by Elarth.
 
-* `ctgen:lake` - <span style="color:rgb(0, 83, 217)">&#9632;</span> - lake at the sea level
-* `ctgen:river` - <span style="color:rgb(1, 98, 255)">&#9632;</span> - river at the sea level
-* `ctgen:ocean` - <span style="color:rgb(0, 42, 103)">&#9632;</span> - ocean at the sea level
-* `ctgen:deep_ocean` - <span style="color:rgb(0, 35, 85)">&#9632;</span> - deep ocean at the sea level
-* `ctgen:frozen_river` - <span style="color:rgb(87, 145, 240)">&#9632;</span> - frozen river at the sea level
-* `ctgen:frozen_lake` - <span style="color:rgb(78, 126, 204)">&#9632;</span> - frozen lake at the sea level
-* `ctgen:stony_flats` - <span style="color:rgb(130, 140, 130)">&#9632;</span> - flat stony area
-* `ctgen:snowy_flats` - <span style="color:rgb(217, 217, 217)">&#9632;</span> - flat snowy area
-* `ctgen:snowy_slopes` - <span style="color:rgb(192, 192, 192)">&#9632;</span> - similar to plains but with snow
-* `ctgen:snowy_mountains` - <span style="color:rgb(168, 168, 168)">&#9632;</span> - big mountains that are snowed in
-* `ctgen:plains` - <span style="color:rgb(57, 95, 57)">&#9632;</span> - plains biome
-* `ctgen:forest` - <span style="color:rgb(43, 70, 43)">&#9632;</span> - forest biome
-* `ctgen:hills` - <span style="color:rgb(151, 151, 151)">&#9632;</span> - transition between normal terrain (as taiga, plains, forest, ...) and `ctgen:mountains`
-* `ctgen:mountains` - <span style="color:rgb(130, 130, 130, 217)">&#9632;</span> - big stony mountains
-* `ctgen:desert` - <span style="color:rgb(165, 171, 54)">&#9632;</span> - desert biome
-* `ctgen:badlands` - <span style="color:rgb(84, 84, 56)">&#9632;</span> - custom badlands biome
-* `ctgen:badlands_mountains` - <span style="color:rgb(70, 71, 53)">&#9632;</span> - mountains with custom badlands biome
+* `ctgen:lake` - ![#0053d9](https://placehold.co/15x15/0053d9/0053d9.png) - lake at the sea level
+* `ctgen:river` - ![#0162ff](https://placehold.co/15x15/0162ff/0162ff.png) - river at the sea level
+* `ctgen:ocean` - ![#002a67](https://placehold.co/15x15/002a67/002a67.png) - ocean at the sea level
+* `ctgen:deep_ocean` - ![#002355](https://placehold.co/15x15/002355/002355.png) - deep ocean at the sea level
+* `ctgen:frozen_river` - ![#5791f0](https://placehold.co/15x15/5791f0/5791f0.png) - frozen river at the sea level
+* `ctgen:frozen_lake` - ![#4e7ecc](https://placehold.co/15x15/4e7ecc/4e7ecc.png) - frozen lake at the sea level
+* `ctgen:stony_flats` - ![#828c82](https://placehold.co/15x15/828c82/828c82.png) - flat stony area
+* `ctgen:snowy_flats` - ![#d9d9d9](https://placehold.co/15x15/d9d9d9/d9d9d9.png) - flat snowy area
+* `ctgen:snowy_slopes` - ![#c0c0c0](https://placehold.co/15x15/c0c0c0/c0c0c0.png) - similar to plains but with snow
+* `ctgen:snowy_mountains` - ![#a8a8a8](https://placehold.co/15x15/a8a8a8/a8a8a8.png) - big mountains that are snowed in
+* `ctgen:plains` - ![#395f39](https://placehold.co/15x15/395f39/395f39.png) - plains biome
+* `ctgen:forest` - ![#2b462b](https://placehold.co/15x15/2b462b/2b462b.png) - forest biome
+* `ctgen:hills` - ![#979797](https://placehold.co/15x15/979797/979797.png) - transition between normal terrain (as taiga, plains, forest, ...) and `ctgen:mountains`
+* `ctgen:mountains` - ![#828282](https://placehold.co/15x15/828282/828282.png) - big stony mountains
+* `ctgen:desert` - ![#a5ab36](https://placehold.co/15x15/a5ab36/a5ab36.png) - desert biome
+* `ctgen:badlands` - ![#545438](https://placehold.co/15x15/545438/545438.png) - custom badlands biome
+* `ctgen:badlands_mountains` - ![#464735](https://placehold.co/15x15/464735/464735.png) - mountains with custom badlands biome
 
 ---
 
