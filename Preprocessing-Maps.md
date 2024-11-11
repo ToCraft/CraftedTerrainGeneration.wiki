@@ -78,8 +78,6 @@ public class DataGenerators {
 Fabric:
 ```java
 public final class MyDataGen implements DataGeneratorEntrypoint {
-    private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder().add(CTRegistries.ZONES_KEY, Zones::bootstrap);
-
     public static BufferedImage getOriginalMapImage() {
         URL orignalMapUrl = MyMod.class.getResource("/assets/mymod/textures/gui/my_map.png");
         try {

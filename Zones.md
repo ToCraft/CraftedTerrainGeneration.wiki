@@ -1,6 +1,56 @@
 You can view all Zones that are shipped with CTGen in the [source code](https://github.com/ToCraft/CraftedTerrainGeneration/tree/main/common/src/main/generated/data/ctgen/worldgen/map_based/zones).
+Those zones are used by [Elarth](https://github.com/ToCraft/Elarth).
+They are also listed here:
 
-To register a custom zone, take a look at [Starting with Data Packs](Starting-with-Datapacks#Zones).
+* `ctgen:lake` - ![#0053d9](https://placehold.co/15x15/0053d9/0053d9.png) - lake at the sea level
+* `ctgen:river` - ![#0162ff](https://placehold.co/15x15/0162ff/0162ff.png) - river at the sea level
+* `ctgen:ocean` - ![#002a67](https://placehold.co/15x15/002a67/002a67.png) - ocean at the sea level
+* `ctgen:deep_ocean` - ![#002355](https://placehold.co/15x15/002355/002355.png) - deep ocean at the sea level
+* `ctgen:frozen_river` - ![#5791f0](https://placehold.co/15x15/5791f0/5791f0.png) - frozen river at the sea level
+* `ctgen:frozen_lake` - ![#4e7ecc](https://placehold.co/15x15/4e7ecc/4e7ecc.png) - frozen lake at the sea level
+* `ctgen:stony_flats` - ![#828c82](https://placehold.co/15x15/828c82/828c82.png) - flat stony area
+* `ctgen:snowy_flats` - ![#d9d9d9](https://placehold.co/15x15/d9d9d9/d9d9d9.png) - flat snowy area
+* `ctgen:snowy_slopes` - ![#c0c0c0](https://placehold.co/15x15/c0c0c0/c0c0c0.png) - similar to plains but with snow
+* `ctgen:snowy_mountains` - ![#a8a8a8](https://placehold.co/15x15/a8a8a8/a8a8a8.png) - big mountains that are snowed in
+* `ctgen:plains` - ![#395f39](https://placehold.co/15x15/395f39/395f39.png) - plains biome
+* `ctgen:forest` - ![#2b462b](https://placehold.co/15x15/2b462b/2b462b.png) - forest biome
+* `ctgen:hills` - ![#979797](https://placehold.co/15x15/979797/979797.png) - transition between normal terrain (as taiga, plains, forest, ...) and `ctgen:mountains`
+* `ctgen:mountains` - ![#828282](https://placehold.co/15x15/828282/828282.png) - big stony mountains
+* `ctgen:desert` - ![#a5ab36](https://placehold.co/15x15/a5ab36/a5ab36.png) - desert biome
+* `ctgen:badlands` - ![#545438](https://placehold.co/15x15/545438/545438.png) - custom badlands biome
+* `ctgen:badlands_mountains` - ![#464735](https://placehold.co/15x15/464735/464735.png) - mountains with custom badlands biome
+
+If you want to use any of these Zones in java, use the `Zones` class:
+```java
+public final class Zones {
+    // Northern Continent
+    public static final ResourceKey<Zone> STONY_FLATS = getKey("stony_flats");
+    public static final ResourceKey<Zone> SNOWY_FLATS = getKey("snowy_flats");
+    public static final ResourceKey<Zone> SNOWY_SLOPES = getKey("snowy_slopes");
+    public static final ResourceKey<Zone> SNOWY_MOUNTAINS = getKey("snowy_mountains");
+    public static final ResourceKey<Zone> FROZEN_LAKE = getKey("frozen_lake");
+    public static final ResourceKey<Zone> FROZEN_RIVER = getKey("frozen_river");
+    // Eastern Continent
+    public static final ResourceKey<Zone> PLAINS = getKey("plains");
+    public static final ResourceKey<Zone> FOREST = getKey("forest");
+    public static final ResourceKey<Zone> HILLS = getKey("hills");
+    public static final ResourceKey<Zone> MOUNTAINS = getKey("mountains");
+    public static final ResourceKey<Zone> LAKE = getKey("lake");
+    // Western Continent
+    public static final ResourceKey<Zone> DESERT = getKey("desert");
+    public static final ResourceKey<Zone> BADLANDS = getKey("badlands");
+    public static final ResourceKey<Zone> BADLANDS_MOUNTAINS = getKey("badlands_mountains");
+    // General Water Biomes
+    public static final ResourceKey<Zone> RIVER = getKey("river");
+    public static final ResourceKey<Zone> OCEAN = getKey("ocean");
+    public static final ResourceKey<Zone> DEEP_OCEAN = getKey("deep_ocean");
+}
+```
+
+To register a custom zone, take a look at [Starting with Data Packs](Starting-with-Data-Packs#Zones).
+
+---
+
 To create a custom zone in java, use code, similar to the following:
 ```java
 new ZoneBuilder().setBiome(getBiome(context, Biomes.STONY_SHORE)).setColor(new Color(130, 140, 130)).setDirtBlock(Blocks.STONE).setSurfaceBlock(Blocks.STONE).setHeight(12).build();
@@ -66,57 +116,5 @@ public class MyRegistryDataProvider extends DatapackBuiltinEntriesProvider {
     public ModWorldGenProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, BUILDER, Set.of(AGoTMod.MOD_ID));
     }
-}
-```
-
----
-
-Here's a list of all Zones that are implemented by CTGen, mapped to its id, color on a map and a small description.
-These Zones are also used by Elarth.
-
-* `ctgen:lake` - ![#0053d9](https://placehold.co/15x15/0053d9/0053d9.png) - lake at the sea level
-* `ctgen:river` - ![#0162ff](https://placehold.co/15x15/0162ff/0162ff.png) - river at the sea level
-* `ctgen:ocean` - ![#002a67](https://placehold.co/15x15/002a67/002a67.png) - ocean at the sea level
-* `ctgen:deep_ocean` - ![#002355](https://placehold.co/15x15/002355/002355.png) - deep ocean at the sea level
-* `ctgen:frozen_river` - ![#5791f0](https://placehold.co/15x15/5791f0/5791f0.png) - frozen river at the sea level
-* `ctgen:frozen_lake` - ![#4e7ecc](https://placehold.co/15x15/4e7ecc/4e7ecc.png) - frozen lake at the sea level
-* `ctgen:stony_flats` - ![#828c82](https://placehold.co/15x15/828c82/828c82.png) - flat stony area
-* `ctgen:snowy_flats` - ![#d9d9d9](https://placehold.co/15x15/d9d9d9/d9d9d9.png) - flat snowy area
-* `ctgen:snowy_slopes` - ![#c0c0c0](https://placehold.co/15x15/c0c0c0/c0c0c0.png) - similar to plains but with snow
-* `ctgen:snowy_mountains` - ![#a8a8a8](https://placehold.co/15x15/a8a8a8/a8a8a8.png) - big mountains that are snowed in
-* `ctgen:plains` - ![#395f39](https://placehold.co/15x15/395f39/395f39.png) - plains biome
-* `ctgen:forest` - ![#2b462b](https://placehold.co/15x15/2b462b/2b462b.png) - forest biome
-* `ctgen:hills` - ![#979797](https://placehold.co/15x15/979797/979797.png) - transition between normal terrain (as taiga, plains, forest, ...) and `ctgen:mountains`
-* `ctgen:mountains` - ![#828282](https://placehold.co/15x15/828282/828282.png) - big stony mountains
-* `ctgen:desert` - ![#a5ab36](https://placehold.co/15x15/a5ab36/a5ab36.png) - desert biome
-* `ctgen:badlands` - ![#545438](https://placehold.co/15x15/545438/545438.png) - custom badlands biome
-* `ctgen:badlands_mountains` - ![#464735](https://placehold.co/15x15/464735/464735.png) - mountains with custom badlands biome
-
----
-
-If you want to use any of these Zones in java, use the `Zones` class:
-```java
-public final class Zones {
-    // Northern Continent
-    public static final ResourceKey<Zone> STONY_FLATS = getKey("stony_flats");
-    public static final ResourceKey<Zone> SNOWY_FLATS = getKey("snowy_flats");
-    public static final ResourceKey<Zone> SNOWY_SLOPES = getKey("snowy_slopes");
-    public static final ResourceKey<Zone> SNOWY_MOUNTAINS = getKey("snowy_mountains");
-    public static final ResourceKey<Zone> FROZEN_LAKE = getKey("frozen_lake");
-    public static final ResourceKey<Zone> FROZEN_RIVER = getKey("frozen_river");
-    // Eastern Continent
-    public static final ResourceKey<Zone> PLAINS = getKey("plains");
-    public static final ResourceKey<Zone> FOREST = getKey("forest");
-    public static final ResourceKey<Zone> HILLS = getKey("hills");
-    public static final ResourceKey<Zone> MOUNTAINS = getKey("mountains");
-    public static final ResourceKey<Zone> LAKE = getKey("lake");
-    // Western Continent
-    public static final ResourceKey<Zone> DESERT = getKey("desert");
-    public static final ResourceKey<Zone> BADLANDS = getKey("badlands");
-    public static final ResourceKey<Zone> BADLANDS_MOUNTAINS = getKey("badlands_mountains");
-    // General Water Biomes
-    public static final ResourceKey<Zone> RIVER = getKey("river");
-    public static final ResourceKey<Zone> OCEAN = getKey("ocean");
-    public static final ResourceKey<Zone> DEEP_OCEAN = getKey("deep_ocean");
 }
 ```

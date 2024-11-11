@@ -20,11 +20,10 @@ Your data pack structure should look like this:
 │           └── worldgen
 │               └── world_preset
 │                   └── normal.json             -- make the world preset available in the selection menu
-├── pack.mcmeta
-└── pack.png
+└── pack.mcmeta
 ```
 
-Note that `pack.png`, the `<custom_preset>.json` and the tag specification are only required so the ChunkGenerator can be read as a custom world preset. Of course, you can also use it in other use cases, such as custom dimensions, but I'll only explain custom world presets here, since the process is nearly the same.
+Note that the `<custom_preset>.json` and the tag specification are only required so the ChunkGenerator can be read as a custom world preset. Of course, you can also use it in other use cases, such as custom dimensions, but I'll only explain custom world presets here, since the process is nearly the same.
 
 ## Zones
 
