@@ -1,6 +1,8 @@
 It's recommended to preprocess the map image in order to ensure there are no invalid pixel colors and the world will be of the desired scale.
 The implemented preprocessing algorithms scale a map where each pixel equals one chunk to a map where each pixel equals 4x4 blocks.
 
+To also view a map in the map menu, save the map that shall be displayed at `/assets/<namespace>/textures/gui/<map id>.png`.
+
 ## Via Command Line
 
 You can use the mod file as a command line tool to upscale your map image.
@@ -101,3 +103,9 @@ public final class MyDataGen implements DataGeneratorEntrypoint {
 }
 
 ```
+
+---
+
+One more addition to the Map Menu:
+If you're a coder and want to redirect the open-map-button, call `CTGClient.registerMenu(mapId, (minecraft, packet) -> screen);` to provide a custom screen.
+You can use `MapWidget.ofPacket(minecraft, x, y, width, height, packet);` to create a new `MapWidget` with many options to customize it.
