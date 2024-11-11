@@ -27,9 +27,10 @@ The example uses the following file structure:
 
 ```
 <dir>
-├── map.png                             Your input file
-├── upscaled_map.png                    Will be generated or overwritten if already existing
-└── zones                               Directory containing the zones files that are also included in the data pack
+├── ctgen-0.25.jar                      -- The mod file for CTGen
+├── map.png                             -- Your input file
+├── upscaled_map.png                    -- Will be generated or overwritten if already existing
+└── zones                               -- Directory containing the zones files that are also included in the data pack
     ├── zone_a.json
     ├── zone_b.json
     └── zone_c.json
@@ -85,6 +86,7 @@ public final class MyDataGen implements DataGeneratorEntrypoint {
             throw new RuntimeException("Failed to load biome map located at: " + (orignalMapUrl != null ? orignalMapUrl.getPath() : "invalid location"), e);
         }
     }
+    
     @Override
     public void onInitializeDataGenerator(@NotNull FabricDataGenerator generator) {
         FabricDataGenerator.Pack pack = generator.createPack();
