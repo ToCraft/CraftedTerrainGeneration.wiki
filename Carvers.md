@@ -10,7 +10,14 @@ A block will be placed if the calculated noise value is lower than the threshold
   "type": "ctgen:noise_carver",
   "noise": {
     "octaves": [
-      1, 0.5
+      {
+        "frequency": 1,
+        "amplitude": 1
+      },
+      {
+        "frequency": 0.5,
+        "amplitude": 2
+      }
     ],
     "persistence": 2,
     "stretch": 63,

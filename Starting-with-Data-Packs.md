@@ -93,6 +93,8 @@ Here's the world preset used for the Elarth data pack:
 }
 ```
 
+For now, you continue with [Zones](Zones).
+
 Every parameter not present will be automatically filled with the value of the chunk generator settings below.
 
 Here's every possible setting mapped to its default value explained, used in a world preset:
@@ -162,9 +164,20 @@ Here's every possible setting mapped to its default value explained, used in a w
           "terrain": {                                // set a logic to get the surface height
             "type": "ctgen:basic_surface",            // the default surface height supplier
             "noise": {                                // optional. the noise codec
-              "octaves": [                            // octaves that should be applied in the correct order
-                1, 2, 4
-              ],
+              "octaves": [                            // noise octaves that should be applied in the correct order
+                {
+                  "frequency": 1,
+                  "amplitude": 1
+                },
+                {
+                  "frequency": 2,
+                  "amplitude": 0.5
+                },
+                {
+                  "frequency": 4,
+                  "amplitude": 0.25
+                }
+            ],
               "persistence": 0.5,                     // multiplies the amplitude for each octave
               "stretch": 250                          // stretch the noise
             }
@@ -175,8 +188,15 @@ Here's every possible setting mapped to its default value explained, used in a w
           "carver": {                                 // algorithm that 'carves' blocks out, resulting in caves
             "type": "ctgen:noise_carver",
             "noise": {                                // optional. the noise codec
-              "octaves": [                            // octaves that should be applied in the correct order
-                1, 0.5
+              "octaves": [
+                {
+                  "frequency": 1,
+                  "amplitude": 1
+                },
+                {
+                  "frequency": 0.5,
+                  "amplitude": 2
+                }
               ],
               "persistence": 2,                       // multiplies the amplitude for each octave
               "stretch": 63,                          // stretch the noise

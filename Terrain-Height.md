@@ -25,7 +25,10 @@ Places a random layer of noise over the world. The noise value is multiplied by 
   "type": "ctgen:noise_height",
   "noise": {
     "octaves": [
-      1.0
+      {
+        "frequency": 1,
+        "amplitude": 1
+      }
     ],
     "persistence": 1.0,
     "stretch": 1

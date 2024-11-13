@@ -29,7 +29,10 @@ A block will be placed if the calculated noise value is higher than the threshol
   "is_2d": false,
   "noise": {
     "octaves": [
-      1.0
+      {
+        "frequency": 1,
+        "amplitude": 1
+      }
     ],
     "persistence": 1.0,
     "stretch": 1,
