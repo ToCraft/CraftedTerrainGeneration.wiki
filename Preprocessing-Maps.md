@@ -7,7 +7,7 @@ To also view a map in the map menu, save the map that shall be displayed at `/as
 
 You can use the mod file as a command line tool to upscale your map image.
 ```
-usage: java -jar ctgen-0.25.jar -i <arg> -z <arg> -o <arg> [-c <arg>] [-oc] [-w <arg>]
+usage: java -jar ctgen-0.25.jar -i <arg> -z <arg> -o <arg> [-c <arg>] [-oc]
 Tool for upscaling map images so they can be properly read by
 the Crafted Terrain Generation Mod (CTGen).
 Every image file path must end with ".png"
@@ -16,13 +16,12 @@ Every image file path must end with ".png"
 -o,--output <arg>      Output map image
 -c,--corrected <arg>   Optional file to save an image with only the corrected colors
 -oc,--only-changed     Works only in addition to --corrected, the corrected image will only show the changed pixel.
--w,--weight <arg>      Default pixel weight, will default to 1
 Copyright (c) 2024 To_Craft. Licensed under the Crafted License 1.0
 ```
 
 For example, you can use the CLI like the following:
 ```
-java -jar ctgen-1.0.jar -i map.png -o upscaled_map.png -z zones/ -w 1.0
+java -jar ctgen-1.0.jar -i map.png -o upscaled_map.png -z zones/
 ```
 
 The example uses the following file structure:
