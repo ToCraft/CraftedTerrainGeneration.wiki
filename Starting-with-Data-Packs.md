@@ -9,7 +9,7 @@ Your data pack structure should look like this:
 │   │       ├── map_based                       -- everything connected to CTGen belongs into this directory
 │   │       │   ├── maps                        -- here are your custom maps saved
 │   │       │   │   └── <custom_map>.png
-│   │       │   └── zones                       -- this is where you save custom zones
+│   │       │   └── zones                       -- this is where you save custom zones, should be preprocessed
 │   │       │       ├── zone_a.json
 │   │       │       ├── zone_b.json
 │   │       │       ├── zone_c.json
@@ -93,7 +93,7 @@ Here's the world preset used for the Elarth data pack:
 }
 ```
 
-For now, you continue with [Zones](Zones).
+For now, you can continue with [Zones](Zones).
 
 Every parameter not present will be automatically filled with the value of the chunk generator settings below.
 
