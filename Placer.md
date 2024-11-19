@@ -1,3 +1,8 @@
+# Placer
+
+1. this unordered seed list will be replaced by toc as unordered list
+{:toc}
+
 Block placer place blocks within the defined [Layer](Layers).
 In most cases, you can also replace the [Basic Placer](#basic-placer) codec directly with its block.
 
@@ -101,3 +106,6 @@ To register the layer, just use this snippet:
 ```java
 CTRegistries.BLOCK_PLACER.register(BasicPlacer.ID, BasicPlacer.CODEC);
 ```
+
+Continue with [Terrain Height](Terrain-Height.md){:.heading.flip-title}
+{:.read-more}

@@ -1,3 +1,8 @@
+# Starting with Data Packs
+
+1. this unordered seed list will be replaced by toc as unordered list
+{:toc}
+
 To get started with a custom data pack that uses CTGen, you need to have a basic understanding on how a data pack is structured. For reference, reach out to the [Minecraft Wiki](https://minecraft.wiki/w/Data_pack).
 Your data pack structure should look like this:
 
@@ -211,3 +216,6 @@ Here's every possible setting mapped to its default value explained, used in a w
   }
 }
 ```
+
+Continue with [Zones](Zones.md){:.heading.flip-title}
+{:.read-more}

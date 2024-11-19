@@ -1,3 +1,8 @@
+# Layers
+
+1. this unordered seed list will be replaced by toc as unordered list
+{:toc}
+
 Block Layers define what Block Placer should be used for which block position (e.g. -100, 0, 234).
 It's recommended to have layers with the following names: `deepslate`, `stone`, `dirt`, `surface`, `sea.`.
 Those layer names are also used in the implemented Zones.
@@ -156,3 +161,6 @@ To register the layer, just use this snippet:
 ```java
 CTRegistries.BLOCK_LAYER.register(HeightLayer.ID, HeightLayer.CODEC);
 ```
+
+Continue with [Placer](Placer.md){:.heading.flip-title}
+{:.read-more}

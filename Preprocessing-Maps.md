@@ -1,3 +1,8 @@
+# Preprocessing Maps
+
+1. this unordered seed list will be replaced by toc as unordered list
+{:toc}
+
 It's recommended to preprocess the map image in order to ensure there are no invalid pixel colors and the world will be of the desired scale.
 The implemented preprocessing algorithms scale a map where each pixel equals one chunk to a map where each pixel equals 4x4 blocks.
 
@@ -106,3 +111,6 @@ public final class MyDataGen implements DataGeneratorEntrypoint {
 One more addition to the Map Menu:
 If you're a coder and want to redirect the open-map-button, call `CTGClient.registerMenu(mapId, (minecraft, packet) -> screen);` to provide a custom screen.
 You can use `MapWidget.ofPacket(minecraft, x, y, width, height, packet);` to create a new `MapWidget` with many options to customize it.
+
+Continue with [Carvers](Carvers.md){:.heading.flip-title}
+{:.read-more}

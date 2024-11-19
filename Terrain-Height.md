@@ -1,3 +1,8 @@
+# Terrain Height
+
+1. this unordered seed list will be replaced by toc as unordered list
+{:toc}
+
 Descendants of Terrain Height return an additional block height that is added to the zone specific height.
 
 ## Basic Height
@@ -75,3 +80,6 @@ To register the height algorithm, just use this snippet:
 ```java
 CTRegistries.TERRAIN.register(BasicHeight.ID, BasicHeight.CODEC);
 ```
+
+Continue with [Home](Home.md){:.heading.flip-title}
+{:.read-more}

@@ -1,3 +1,8 @@
+# Carvers
+
+1. this unordered seed list will be replaced by toc as unordered list
+{:toc}
+
 Carvers 'carve' blocks out, so Caves result.
 
 ## Noise Carver
@@ -87,3 +92,6 @@ To register the layer, just use this snippet:
 ```java
 CTRegistries.CARVER.register(NoiseCarver.ID, NoiseCarver.CODEC);
 ```
+
+Continue with [Layers](Layers.md){:.heading.flip-title}
+{:.read-more}
