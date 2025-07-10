@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> This only processes biome maps, NOT heightmaps.
+
 It's recommended to preprocess the map image in order to ensure there are no invalid pixel colors and the world will be of the desired scale.
 The implemented preprocessing algorithms scale a map where each pixel equals one chunk to a map where each pixel equals 4x4 blocks.
 

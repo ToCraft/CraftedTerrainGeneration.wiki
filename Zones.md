@@ -1,3 +1,31 @@
+## Registering Zones via Data Packs
+
+Zones are intended to tell CTGen, what specifications and biomes are mapped to what color on the map image.
+Here's the general file structure for a Zone:
+
+```json
+{
+  "biome": "minecraft:deep_ocean",
+  "color": "#002355",
+  "terrain_modifier": 6.0,
+  "pixel_weight": 1
+}
+```
+
+Here's a detailed explanation of each parameter:
+
+| Parameter          | Description                                                                                                                                                                                                                                                                                     |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `color`            | required, color on the biome map in hex decimal layout (RGB)                                                                                                                                                                                                                                    |
+| `biome`            | required, the biome the color is mapped to                                                                                                                                                                                                                                                      |
+| `terrain_modifier` | optional *(default: 4)*, in addition to the height on the [heightmap](Starting-with-Data-Packs#custom-map), a noise value is added. This defines  how strongly the noise can swing -> 6 means, hills are up to 6 blocks high, thales can be up to 6 blocks deep. Will be modified by transition |
+| `pixel_weight`     | optional *(default: 1)*, this is only used for preprocessing. A higher weight causes the zone to more aggressively spread                                                                                                                                                                       |
+
+---
+
+## Prebuild
+
+
 You can view all Zones that are shipped with CTGen in the [source code](https://github.com/ToCraft/CraftedTerrainGeneration/tree/main/common/src/main/generated/data/ctgen/worldgen/map_based/zones).
 Those zones are used by [Elarth](https://github.com/ToCraft/Elarth).
 They are also listed here:
@@ -47,13 +75,13 @@ public final class Zones {
 }
 ```
 
-To register a custom zone, take a look at [Starting with Data Packs](Starting-with-Data-Packs#Zones).
-
 ---
+
+# Registering Zones in Java
 
 To create a custom zone in java, use code, similar to the following:
 ```java
-new ZoneBuilder().setBiome(getBiome(context, Biomes.STONY_SHORE)).setColor(new Color(130, 140, 130)).setDirtBlock(Blocks.STONE).setSurfaceBlock(Blocks.STONE).setHeight(12).build();
+new ZoneBuilder().setBiome(getBiome(context, Biomes.STONY_SHORE)).setColor(new Color(130, 140, 130)).build();
 ```
 
 Zones created in Java must be registered by bootstrapping them in to `CTRegistries.ZONES_KEY` during the `runData` task.
@@ -64,8 +92,8 @@ public final class Zones {
     public static final ResourceKey<Zone> DEEP_OCEAN = getKey("deep_ocean");
     
     public static void bootstrap(@NotNull BootstapContext<Zone> context) {
-        context.register(OCEAN, new ZoneBuilder().setBiome(getBiome(context, Biomes.OCEAN)).setColor(new Color(0, 42, 103)).setSurfaceBlock(Blocks.SAND).setHeight(-35).setTerrainModifier(16).setCarverModifier(26).build());
-        context.register(DEEP_OCEAN, new ZoneBuilder().setBiome(getBiome(context, Biomes.DEEP_OCEAN)).setColor(new Color(0, 35, 85)).setHeight(-60).setTerrainModifier(33).setCarverModifier(26).build());
+        context.register(OCEAN, new ZoneBuilder().setBiome(getBiome(context, Biomes.OCEAN)).setColor(new Color(0, 42, 103)).setHeight(-35).setTerrainModifier(16).build());
+        context.register(DEEP_OCEAN, new ZoneBuilder().setBiome(getBiome(context, Biomes.DEEP_OCEAN)).setColor(new Color(0, 35, 85)).setHeight(-60).setTerrainModifier(33).build());
     }
 
     private static @NotNull Holder<Biome> getBiome(@NotNull BootstapContext<?> context, ResourceKey<Biome> biome) {
