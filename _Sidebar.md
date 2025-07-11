@@ -1,20 +1,12 @@
-## Basic
+## CTGen
 * [Home]
 * [Starting with Data Packs]
 * [Zones]
 * [Preprocessing Maps]
-
-## Advanced
-* [Carvers]
-* [Layers]
-* [Placer]
-* [Terrain Height]
+* [Starting with Texture Packs]
 
 [Home]: Home
 [Starting with Data Packs]: Starting-with-Data-Packs
 [Zones]: Zones
 [Preprocessing Maps]: Preprocessing-Maps
-[Carvers]: Carvers
-[Layers]: Layers
-[Placer]: Placer
-[Terrain Height]: Terrain-Height
+[Starting with Texture Packs]: Texture-Pack

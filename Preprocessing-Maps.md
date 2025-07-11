@@ -3,6 +3,10 @@
 1. this unordered seed list will be replaced by toc as unordered list
 {:toc}
 
+
+This only processes biome maps, NOT heightmaps.
+{:.note title="Important"}
+
 It's recommended to preprocess the map image in order to ensure there are no invalid pixel colors and the world will be of the desired scale.
 The implemented preprocessing algorithms scale a map where each pixel equals one chunk to a map where each pixel equals 4x4 blocks.
 
@@ -63,13 +67,13 @@ public class DataGenerators {
             throw new RuntimeException("Failed to load biome map located at: " + (orignalMapUrl != null ? orignalMapUrl.getPath() : "invalid location"), e);
         }
     }
-    
+
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-        
+
         // World gen maps
         generator.addProvider(true, new MapProvider(getOriginalMapImage(), ResourceLocation.parse("mymod:my_map"), lookupProvider.thenCompose(oProvider -> {
             // this is where you want to extract the list of zones you previously registered
@@ -90,7 +94,7 @@ public final class MyDataGen implements DataGeneratorEntrypoint {
             throw new RuntimeException("Failed to load biome map located at: " + (orignalMapUrl != null ? orignalMapUrl.getPath() : "invalid location"), e);
         }
     }
-    
+
     @Override
     public void onInitializeDataGenerator(@NotNull FabricDataGenerator generator) {
         FabricDataGenerator.Pack pack = generator.createPack();
@@ -112,5 +116,5 @@ One more addition to the Map Menu:
 If you're a coder and want to redirect the open-map-button, call `CTGClient.registerMenu(mapId, (minecraft, packet) -> screen);` to provide a custom screen.
 You can use `MapWidget.ofPacket(minecraft, x, y, width, height, packet);` to create a new `MapWidget` with many options to customize it.
 
-Continue with [Carvers](Carvers.md){:.heading.flip-title}
+Continue with [Starting with Texture Packs](Texture-Pack.md){:.heading.flip-title}
 {:.read-more}
